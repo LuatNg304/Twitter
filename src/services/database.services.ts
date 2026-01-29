@@ -25,7 +25,6 @@ class DatabaseService {
   get users(): Collection<User> {
     return this.db.collection(`${process.env.USER_USER_COLLECTION}`)
   }
-  
 }
 //tao object tu class DatabaseService
 const databaseService = new DatabaseService()
