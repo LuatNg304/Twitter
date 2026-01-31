@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express'
 import { checkSchema } from 'express-validator'
+import usersService from '~/services/users.services'
 
 export const loginValidator = (req: Request, res: Response, next: NextFunction) => {
   const { username, password } = req.body
@@ -23,7 +24,16 @@ export const registerValidator = checkSchema({
   email: {
     isEmail: true,
     notEmpty: true,
-    trim: true
+    trim: true,
+    custom: {
+      options: async (value) => {
+        const email = await usersService.findByEmail(value)
+        if (email !== null) {
+          throw new Error('Email already exists')
+        }
+        return true
+      }
+    }
   },
   passWord: {
     notEmpty: true,
